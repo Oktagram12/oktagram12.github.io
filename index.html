@@ -542,8 +542,8 @@
       var msg = document.getElementById('idea-msg'), cnt = document.getElementById('idea-count');
       var st = document.getElementById('idea-status'), btn = document.getElementById('idea-send');
       var T = {
-        tr: { ok: '✓ Teşekkürler! Mesajın ulaştı.', short: 'Mesaj en az 10 karakter olmalı.', busy: 'Gönderiliyor…', err: 'Gönderilemedi. Tekrar dene ya da kodtycoon.support@gmail.com adresine yaz.', again: 'Yeni mesaj yaz' },
-        en: { ok: '✓ Thanks! Your message was delivered.', short: 'Message must be at least 10 characters.', busy: 'Sending…', err: 'Could not send. Try again or email kodtycoon.support@gmail.com.', again: 'Write another' }
+        tr: { ok: '✓ Teşekkürler! Mesajın ulaştı.', short: 'Mesaj en az 10 karakter olmalı.', busy: 'Gönderiliyor…', err: 'Gönderilemedi. Tekrar dene ya da kodtycoon.support@gmail.com adresine yaz.', again: 'Yeni mesaj yaz', act: 'Form henüz onaylanmamış: geliştiriciye onay e-postası gönderildi. Onaylandıktan sonra mesajlar ulaşacak.' },
+        en: { ok: '✓ Thanks! Your message was delivered.', short: 'Message must be at least 10 characters.', busy: 'Sending…', err: 'Could not send. Try again or email kodtycoon.support@gmail.com.', again: 'Write another', act: 'This form is not activated yet: an activation email was sent to the developer. Messages will arrive once it is confirmed.' }
       };
       function t(k) { return T[window.ktLang()][k]; }
       msg.addEventListener('input', function () { cnt.textContent = msg.value.length; });
@@ -568,10 +568,16 @@
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (res) {
             btn.disabled = false;
+            var m = String((res.j && res.j.message) || '');
             if (res.ok && (res.j.success === true || res.j.success === 'true')) done();
-            else { st.className = 'idea-status err'; st.textContent = t('err'); last = 0; }
+            else if (/activat/i.test(m)) { st.className = 'idea-status ok'; st.textContent = t('act'); }
+            else { st.className = 'idea-status err'; st.textContent = t('err') + (m ? ' (' + m + ')' : ''); last = 0; }
           })
-          .catch(function () { btn.disabled = false; st.className = 'idea-status err'; st.textContent = t('err'); last = 0; });
+          .catch(function () {
+            // AJAX engellendiyse (ağ/CORS) normal form gönderimine düş: FormSubmit kendi sayfasında işler, sonra siteye döner
+            btn.disabled = false; st.className = 'idea-status'; st.textContent = t('busy');
+            HTMLFormElement.prototype.submit.call(f);
+          });
       });
     })();
 
