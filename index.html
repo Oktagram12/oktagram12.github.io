@@ -194,9 +194,58 @@
       .btn { transition: none; }
     }
     :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+    /* Hareketli piksel arka plan */
+    #px-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
+    body { background-color: transparent; }
+    html { background: var(--ink); }
+
+    /* Büyütülebilir görseller */
+    .zoomable { cursor: zoom-in; transition: transform .12s steps(3), border-color .12s steps(2); }
+    .shots figure:hover, .phone:hover { border-color: var(--cyan); }
+    .shots figure:hover .zoomable { transform: translateY(-3px); }
+    .zoom-hint {
+      position: absolute; right: 14px; bottom: 14px; background: var(--ink); border: 2px solid var(--cyan);
+      color: var(--cyan); font: 700 11px var(--mono); padding: 3px 8px; pointer-events: none;
+    }
+    .shots figure { position: relative; }
+    .shots figure .zoom-hint { right: 12px; bottom: 12px; opacity: 0; transition: opacity .12s steps(2); }
+    .shots figure:hover .zoom-hint, .shots figure:focus-within .zoom-hint { opacity: 1; }
+
+    .lb {
+      position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+      background: rgba(6,9,17,.94); padding: 56px 16px 24px;
+    }
+    .lb.open { display: flex; }
+    .lb figure { margin: 0; position: relative; display: flex; flex-direction: column; align-items: center; }
+    .lb img {
+      height: calc(100vh - 110px); width: auto; max-width: min(88vw, 560px); object-fit: contain;
+      border: 3px solid var(--cyan); box-shadow: 8px 8px 0 #0b3b5a; image-rendering: auto;
+      animation: lbIn .18s steps(3);
+    }
+    @keyframes lbIn { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+    .lb figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .lb button {
+      position: absolute; font: 700 22px var(--mono); background: var(--panel); color: var(--text);
+      border: 2px solid var(--line); width: 48px; height: 48px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+    }
+    .lb button:hover { border-color: var(--cyan); color: var(--cyan); }
+    .lb .lb-x { top: 12px; right: 12px; }
+    .lb .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+    .lb .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 640px) {
+      .lb .lb-prev, .lb .lb-next { top: auto; bottom: 12px; transform: none; }
+      .lb img { height: auto; max-height: calc(100vh - 160px); width: 88vw; }
+      .lb { padding-bottom: 72px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lb img { animation: none; }
+      .zoomable, .zoom-hint { transition: none; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="px-bg" aria-hidden="true"></canvas>
   <header class="top">
     <div class="wrap">
       <a class="brand" href="#">
@@ -329,6 +378,16 @@
     </section>
   </main>
 
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Görsel">
+    <figure>
+      <img id="lb-img" src="" alt="" />
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="lb-prev" aria-label="Önceki">‹</button>
+    <button type="button" class="lb-next" aria-label="Sonraki">›</button>
+    <button type="button" class="lb-x" aria-label="Kapat">×</button>
+  </div>
+
   <footer class="bottom">
     <div class="wrap">
       <span>© 2026 KodTycoon</span>
@@ -385,6 +444,122 @@
       try { start = localStorage.getItem('kt-lang'); } catch (e) {}
       if (!start) start = /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
       if (start === 'en') set('en');
+    })();
+
+    /* Görsel büyütme (lightbox) */
+    (function () {
+      var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+      var list = Array.prototype.slice.call(document.querySelectorAll('.shots img'));
+      var heroImg = document.querySelector('.phone img');
+      var idx = 0, last = null;
+      function show(i) {
+        idx = (i + list.length) % list.length;
+        var src = list[idx];
+        lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = '';
+        lbImg.src = src.src; lbImg.alt = src.alt;
+        lbCap.textContent = src.alt + '  ·  ' + (idx + 1) + ' / ' + list.length;
+      }
+      function open(i) { last = document.activeElement; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; lb.querySelector('.lb-x').focus(); }
+      function close() { lb.classList.remove('open'); document.body.style.overflow = ''; if (last) last.focus(); }
+      function hook(img, i) {
+        img.classList.add('zoomable'); img.tabIndex = 0; img.setAttribute('role', 'button');
+        img.addEventListener('click', function () { open(i); });
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+        var hint = document.createElement('span'); hint.className = 'zoom-hint'; hint.textContent = '⤢';
+        img.parentNode.appendChild(hint);
+      }
+      list.forEach(hook);
+      if (heroImg) {
+        var hi = list.findIndex(function (x) { return x.dataset.shot === heroImg.dataset.shot; });
+        hook(heroImg, hi < 0 ? 0 : hi);
+      }
+      lb.querySelector('.lb-x').addEventListener('click', close);
+      lb.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
+      lb.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'ArrowRight') show(idx + 1);
+      });
+      var sx = null;
+      lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', function (e) {
+        if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+        if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+      });
+    })();
+
+    /* Hareketli piksel arka plan: yavaş akan veri pikselleri, yanıp sönen yıldızlar, ara sıra kayan yıldız */
+    (function () {
+      var cv = document.getElementById('px-bg'); if (!cv || !cv.getContext) return;
+      var ctx = cv.getContext('2d');
+      var P = 4; // tek piksel boyutu (ekran px)
+      var COLS = ['#38bdf8', '#f59e0b', '#10b981', '#a78bfa', '#e2e8f0'];
+      var W, H, stars = [], drops = [], comet = null;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function rnd(a, b) { return a + Math.random() * (b - a); }
+      function pick(a) { return a[(Math.random() * a.length) | 0]; }
+      function resize() {
+        W = Math.ceil(innerWidth / P); H = Math.ceil(innerHeight / P);
+        cv.width = W; cv.height = H;
+        var n = Math.round(W * H / 260);
+        stars = []; for (var i = 0; i < n; i++) stars.push({ x: (Math.random() * W) | 0, y: (Math.random() * H) | 0, c: pick(COLS), ph: Math.random() * 6.28, sp: rnd(.6, 1.8) });
+        var m = Math.max(6, Math.round(W / 14));
+        drops = []; for (var j = 0; j < m; j++) drops.push(newDrop(true));
+      }
+      function newDrop(anyY) {
+        return { x: (Math.random() * W) | 0, y: anyY ? Math.random() * H : -rnd(2, 20), v: rnd(.05, .18), len: (rnd(3, 9)) | 0, c: Math.random() < .7 ? '#38bdf8' : pick(['#10b981', '#f59e0b']) };
+      }
+      var t0 = performance.now(), acc = 0;
+      function frame(now) {
+        var dt = Math.min(100, now - t0); t0 = now; acc += dt;
+        if (acc < 66) { req(); return; } // ~15 fps: piksel-art hissi + düşük pil tüketimi
+        var step = acc / 16.7; acc = 0;
+        var t = now / 1000;
+        ctx.clearRect(0, 0, W, H);
+        // yıldızlar: steps benzeri yanıp sönme
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i], k = Math.sin(t * s.sp + s.ph);
+          if (k < -.2) continue;
+          ctx.globalAlpha = k > .7 ? .55 : .22;
+          ctx.fillStyle = s.c; ctx.fillRect(s.x, s.y, 1, 1);
+        }
+        // akan veri pikselleri (dikey iz)
+        for (var j = 0; j < drops.length; j++) {
+          var d = drops[j]; d.y += d.v * step;
+          var hy = Math.floor(d.y);
+          for (var q = 0; q < d.len; q++) {
+            ctx.globalAlpha = (1 - q / d.len) * .28;
+            ctx.fillStyle = d.c; ctx.fillRect(d.x, hy - q, 1, 1);
+          }
+          if (hy - d.len > H) drops[j] = newDrop(false);
+        }
+        // kayan yıldız
+        if (!comet && Math.random() < .004 * step) comet = { x: rnd(W * .2, W), y: rnd(0, H * .4), life: 0 };
+        if (comet) {
+          comet.life += step * .6; var cx = Math.floor(comet.x - comet.life), cy = Math.floor(comet.y + comet.life * .5);
+          for (var r = 0; r < 8; r++) { ctx.globalAlpha = .7 * (1 - r / 8); ctx.fillStyle = r < 2 ? '#e2e8f0' : '#38bdf8'; ctx.fillRect(cx + r, cy - Math.floor(r * .5), 1, 1); }
+          if (comet.life > 60 || cx < -10 || cy > H) comet = null;
+        }
+        ctx.globalAlpha = 1;
+        req();
+      }
+      var raf = null;
+      function req() { raf = requestAnimationFrame(frame); }
+      function still() { // hareketi azalt: tek sabit kare
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < stars.length; i++) { var s = stars[i]; ctx.globalAlpha = .25; ctx.fillStyle = s.c; ctx.fillRect(s.x, s.y, 1, 1); }
+        ctx.globalAlpha = 1;
+      }
+      resize();
+      var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); if (reduce) still(); }, 150); });
+      if (reduce) { still(); return; }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { cancelAnimationFrame(raf); raf = null; } else if (!raf) { t0 = performance.now(); req(); }
+      });
+      req();
     })();
   </script>
 </body>
