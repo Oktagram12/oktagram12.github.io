@@ -563,7 +563,10 @@
         if (Date.now() - last < 15000) return; // çift tıklama / seri gönderim
         last = Date.now();
         btn.disabled = true; st.className = 'idea-status'; st.textContent = t('busy');
+        var tur = (f.querySelector('input[name="Tür"]:checked') || {}).value || 'Öneri';
+        f._subject.value = 'KodTycoon sitesi: ' + tur;
         var data = new FormData(f);
+        if (!String(data.get('email') || '').trim()) data.delete('email');
         fetch('https://formsubmit.co/ajax/kodtycoon.support@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (res) {
