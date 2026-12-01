@@ -120,7 +120,7 @@
     .phone img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; image-rendering: auto; }
 
     /* Bölümler */
-    section { padding: 56px 0; }
+    section { padding: 56px 0; scroll-margin-top: 50px; }
     .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; }
     h2 { font-family: var(--head); font-weight: 400; font-size: clamp(38px, 5vw, 52px); line-height: 1; margin: 0; letter-spacing: 1px; }
     .sec-head .num { color: var(--orange); font-size: 13px; font-weight: 700; }
@@ -195,6 +195,42 @@
     }
     :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
+    /* Öneri formu */
+    .idea { background: var(--panel); border: 2px solid var(--line); padding: 24px; position: relative; max-width: 760px; }
+    .idea::before { content: ''; position: absolute; left: -2px; top: -2px; width: 34px; height: 4px; background: var(--orange); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .kind { border: 0; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .kind legend { font-size: 13px; color: var(--muted); margin-bottom: 8px; padding: 0; }
+    .kind label { position: relative; cursor: pointer; }
+    .kind input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .kind span {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 2px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--muted); background: var(--bg);
+    }
+    .kind input:checked + span { border-color: var(--orange); color: var(--ink); background: var(--orange); }
+    .kind input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .field { display: block; margin-bottom: 16px; }
+    .field > span { display: block; font-size: 13px; color: var(--text); font-weight: 600; margin-bottom: 6px; }
+    .field em { font-style: normal; color: var(--muted); font-weight: 400; }
+    .field textarea, .field input {
+      width: 100%; font: 14px var(--mono); color: var(--text); background: var(--ink);
+      border: 2px solid var(--line); padding: 10px 12px; border-radius: 0; resize: vertical; min-height: 44px;
+    }
+    .field textarea:focus, .field input:focus { outline: none; border-color: var(--cyan); }
+    .field textarea::placeholder, .field input::placeholder { color: #4b5b75; }
+    .count { display: block; text-align: right; color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .idea-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .btn.send { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+    .btn.send:hover { background: #fbbf24; }
+    .btn.send[disabled] { opacity: .6; cursor: progress; }
+    .fine { color: var(--muted); font-size: 12px; margin: 0; flex: 1 1 240px; }
+    .fine a { color: var(--muted); }
+    .idea-status { margin: 14px 0 0; font-size: 14px; font-weight: 700; min-height: 1em; }
+    .idea-status.ok { color: var(--green); }
+    .idea-status.err { color: var(--red); }
+    .idea.sent .field, .idea.sent .kind, .idea.sent .idea-foot { display: none; }
+    .idea.sent .idea-status { margin: 0; font-size: 16px; }
+
     /* Hareketli piksel arka plan */
     #px-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
     body { background-color: transparent; }
@@ -255,6 +291,7 @@
       <nav class="links" aria-label="Menü">
         <a href="#oyun" data-i18n="nav_game">Oyun</a>
         <a href="#gorseller" data-i18n="nav_shots">Görseller</a>
+        <a href="#oneri" data-i18n="nav_idea">Öneri</a>
         <a href="#destek" data-i18n="nav_support">Destek</a>
         <div class="lang" role="group" aria-label="Dil / Language">
           <button type="button" data-lang="tr" aria-pressed="true">TR</button>
@@ -350,10 +387,52 @@
       </div>
     </section>
 
-    <section id="destek">
+    <section id="oneri">
       <div class="wrap">
         <div class="sec-head">
           <span class="num">03</span>
+          <h2 data-i18n="h_idea">Öneri kutusu</h2>
+          <p data-i18n="p_idea">Oyuna ne eklensin, ne düzelsin? Yaz, doğrudan geliştiriciye ulaşır.</p>
+        </div>
+        <form class="idea" id="idea-form" action="https://formsubmit.co/kodtycoon.support@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="KodTycoon sitesi: yeni mesaj" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://oktagram12.github.io/?gonderildi=1#oneri" />
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="Dil" id="idea-lang" value="tr" />
+
+          <fieldset class="kind">
+            <legend data-i18n="f_kind">Konu</legend>
+            <label><input type="radio" name="Tür" value="Öneri" checked /><span data-i18n="k_idea">Öneri</span></label>
+            <label><input type="radio" name="Tür" value="Hata" /><span data-i18n="k_bug">Hata bildirimi</span></label>
+            <label><input type="radio" name="Tür" value="Diğer" /><span data-i18n="k_other">Diğer</span></label>
+          </fieldset>
+
+          <label class="field">
+            <span data-i18n="f_msg">Mesajın</span>
+            <textarea name="Mesaj" id="idea-msg" rows="5" maxlength="2000" required data-ph="ph_msg" placeholder="Örn. Uzay üssüne yeni bir oda gelsin…"></textarea>
+            <small class="count"><b id="idea-count">0</b> / 2000</small>
+          </label>
+
+          <label class="field">
+            <span><span data-i18n="f_mail">E-posta</span> <em data-i18n="f_opt">(isteğe bağlı, cevap istersen)</em></span>
+            <input type="email" name="email" maxlength="120" autocomplete="email" data-ph="ph_mail" placeholder="ornek@gmail.com" />
+          </label>
+
+          <div class="idea-foot">
+            <button type="submit" class="btn send" id="idea-send"><span data-i18n="f_send">Gönder</span> <span aria-hidden="true">▶</span></button>
+            <p class="fine" data-i18n="f_fine">Mesajın FormSubmit hizmeti üzerinden e-postayla iletilir. Ayrıntılar gizlilik politikasında.</p>
+          </div>
+          <p class="idea-status" id="idea-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="destek">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="num">04</span>
           <h2 data-i18n="h_support">Destek</h2>
           <p data-i18n="p_support">Bir sorun mu var ya da önerin mi? Yaz, okuyorum.</p>
         </div>
@@ -418,8 +497,17 @@
         c1_t: 'Email', c1_p: 'Bug reports, save issues and purchase support.',
         c2_t: 'Privacy', c2_p: 'Our privacy policy explains which data is used and why.', c2_go: 'Privacy Policy →',
         c3_t: 'Data deletion', c3_p: 'Your save is stored on your device. To request deletion, send an email via this link.', c3_go: 'Send request →',
-        ft_privacy: 'Privacy Policy', ft_contact: 'Contact'
+        ft_privacy: 'Privacy Policy', ft_contact: 'Contact',
+        nav_idea: 'Ideas', h_idea: 'Idea box', p_idea: 'What should be added or fixed? Write it — it goes straight to the developer.',
+        f_kind: 'Topic', k_idea: 'Suggestion', k_bug: 'Bug report', k_other: 'Other',
+        f_msg: 'Your message', f_mail: 'Email', f_opt: '(optional, if you want a reply)', f_send: 'Send',
+        f_fine: 'Your message is delivered by email through the FormSubmit service. See the privacy policy for details.'
       };
+      var PH = {
+        tr: { ph_msg: 'Örn. Uzay üssüne yeni bir oda gelsin…', ph_mail: 'ornek@gmail.com' },
+        en: { ph_msg: 'E.g. Add a new room to the space base…', ph_mail: 'you@example.com' }
+      };
+      window.ktLang = function () { return document.documentElement.lang === 'en' ? 'en' : 'tr'; };
       var TR = {};
       document.querySelectorAll('[data-i18n]').forEach(function (el) { TR[el.dataset.i18n] = el.textContent; });
 
@@ -429,6 +517,8 @@
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var v = dict[el.dataset.i18n]; if (v) el.textContent = v;
         });
+        document.querySelectorAll('[data-ph]').forEach(function (el) { el.placeholder = PH[lang][el.dataset.ph]; });
+        var il = document.getElementById('idea-lang'); if (il) il.value = lang;
         document.querySelectorAll('img[data-shot]').forEach(function (img) {
           img.src = './img/' + lang + '-' + img.dataset.shot + '.webp';
         });
@@ -444,6 +534,45 @@
       try { start = localStorage.getItem('kt-lang'); } catch (e) {}
       if (!start) start = /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
       if (start === 'en') set('en');
+    })();
+
+    /* Öneri formu: FormSubmit AJAX, başarısız olursa normal form gönderimi */
+    (function () {
+      var f = document.getElementById('idea-form'); if (!f) return;
+      var msg = document.getElementById('idea-msg'), cnt = document.getElementById('idea-count');
+      var st = document.getElementById('idea-status'), btn = document.getElementById('idea-send');
+      var T = {
+        tr: { ok: '✓ Teşekkürler! Mesajın ulaştı.', short: 'Mesaj en az 10 karakter olmalı.', busy: 'Gönderiliyor…', err: 'Gönderilemedi. Tekrar dene ya da kodtycoon.support@gmail.com adresine yaz.', again: 'Yeni mesaj yaz' },
+        en: { ok: '✓ Thanks! Your message was delivered.', short: 'Message must be at least 10 characters.', busy: 'Sending…', err: 'Could not send. Try again or email kodtycoon.support@gmail.com.', again: 'Write another' }
+      };
+      function t(k) { return T[window.ktLang()][k]; }
+      msg.addEventListener('input', function () { cnt.textContent = msg.value.length; });
+      function done() {
+        f.classList.add('sent'); st.className = 'idea-status ok'; st.textContent = t('ok');
+        var a = document.createElement('button'); a.type = 'button'; a.className = 'btn ghost'; a.style.marginTop = '14px'; a.textContent = t('again');
+        a.onclick = function () { f.reset(); cnt.textContent = '0'; f.classList.remove('sent'); st.textContent = ''; a.remove(); msg.focus(); };
+        f.appendChild(a);
+      }
+      if (/[?&]gonderildi=1/.test(location.search)) { done(); history.replaceState(null, '', location.pathname + '#oneri'); }
+      var last = 0;
+      f.addEventListener('submit', function (e) {
+        if (f._honey.value) { e.preventDefault(); return; }
+        if (msg.value.trim().length < 10) { e.preventDefault(); st.className = 'idea-status err'; st.textContent = t('short'); msg.focus(); return; }
+        if (!window.fetch || !window.FormData) return; // normal gönderim
+        e.preventDefault();
+        if (Date.now() - last < 15000) return; // çift tıklama / seri gönderim
+        last = Date.now();
+        btn.disabled = true; st.className = 'idea-status'; st.textContent = t('busy');
+        var data = new FormData(f);
+        fetch('https://formsubmit.co/ajax/kodtycoon.support@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            btn.disabled = false;
+            if (res.ok && (res.j.success === true || res.j.success === 'true')) done();
+            else { st.className = 'idea-status err'; st.textContent = t('err'); last = 0; }
+          })
+          .catch(function () { btn.disabled = false; st.className = 'idea-status err'; st.textContent = t('err'); last = 0; });
+      });
     })();
 
     /* Görsel büyütme (lightbox) */
