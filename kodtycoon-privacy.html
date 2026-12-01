@@ -33,6 +33,10 @@
     .brand img { width: 34px; height: 34px; border: 2px solid var(--line); image-rendering: pixelated; }
     .brand b { font-family: var(--head); font-size: 28px; font-weight: 400; letter-spacing: 1px; line-height: 1; }
     .brand b span { color: var(--orange); }
+    .right { display: flex; align-items: center; gap: 10px; }
+    .home-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 2px solid var(--green); color: var(--text); text-decoration: none; font: 700 12px var(--mono); box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
+    .home-btn:hover { background: #0a1a24; }
+    .home-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
     .lang-switch { display: flex; border: 2px solid var(--line); }
     .lang-switch button { font: 700 12px var(--mono); background: transparent; color: var(--muted); border: 0; padding: 6px 12px; cursor: pointer; min-height: 32px; }
     .lang-switch button.active { background: var(--cyan-d); color: var(--ink); }
@@ -47,7 +51,7 @@
     ul { padding-left: 0; list-style: none; }
     li { margin-bottom: 8px; padding-left: 18px; position: relative; }
     li::before { content: '\203A'; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
-    code { background: #0a1020; border: 1px solid var(--line); padding: 1px 6px; font-size: .9em; color: #c7d2fe; word-break: break-all; }
+    code { background: #0a1020; border: 1px solid var(--line); padding: 1px 6px; font-size: .9em; color: #c7d2fe; white-space: nowrap; }
     .note { background: #0a1a24; border: 2px solid var(--green); border-left-width: 6px; padding: 14px 16px; margin: 18px 0; }
     .hidden { display: none; }
     footer.bottom { max-width: 860px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
@@ -55,6 +59,7 @@
     footer.bottom a:hover { color: var(--text); }
     :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
     @media (max-width: 560px) { .doc { padding: 24px 18px; box-shadow: 5px 5px 0 #0b3b5a; } .wrap { padding: 24px 16px 40px; } .top .in { padding: 0 16px; } .brand b { font-size: 24px; } }
+    @media (max-width: 400px) { .brand b { font-size: 20px; } .brand img { width: 28px; height: 28px; } .right { gap: 6px; } .home-btn { padding: 0 8px; } .lang-switch button { padding: 6px 8px; } }
   </style>
 </head>
 <body>
@@ -62,9 +67,12 @@
   <header class="top">
     <div class="in">
       <a class="brand" href="./"><img src="./img/icon-512.png" alt="" width="34" height="34" /><b>KOD<span>TYCOON</span></b></a>
+      <div class="right">
+      <a class="home-btn" href="./">&larr; <span data-t="tr">Ana sayfa</span><span data-t="en" class="hidden">Home</span></a>
       <div class="lang-switch" role="group" aria-label="Dil / Language">
         <button id="btn-tr" type="button" onclick="setLang('tr')">TR</button>
         <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
       </div>
     </div>
   </header>
