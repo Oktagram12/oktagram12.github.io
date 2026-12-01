@@ -195,6 +195,23 @@
     }
     :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
+    /* SSS */
+    .faq { display: grid; gap: 10px; max-width: 820px; }
+    .faq details { background: var(--panel); border: 2px solid var(--line); }
+    .faq details[open] { border-color: var(--cyan-d); }
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 14px 48px 14px 18px; position: relative;
+      font-weight: 700; font-size: 14.5px; min-height: 48px; display: flex; align-items: center;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: '+'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      font: 400 28px var(--head); color: var(--orange); line-height: 1;
+    }
+    .faq details[open] summary::after { content: '−'; color: var(--cyan); }
+    .faq summary:hover { color: var(--cyan); }
+    .faq details p { margin: 0; padding: 0 18px 16px; color: var(--muted); font-size: 14px; border-top: 2px dashed var(--line); padding-top: 12px; }
+
     /* Öneri formu */
     .idea { background: var(--panel); border: 2px solid var(--line); padding: 24px; position: relative; max-width: 760px; }
     .idea::before { content: ''; position: absolute; left: -2px; top: -2px; width: 34px; height: 4px; background: var(--orange); }
@@ -292,6 +309,7 @@
         <a href="#oyun" data-i18n="nav_game">Oyun</a>
         <a href="#gorseller" data-i18n="nav_shots">Görseller</a>
         <a href="#oneri" data-i18n="nav_idea">Öneri</a>
+        <a href="#sss" data-i18n="nav_faq">SSS</a>
         <a href="#destek" data-i18n="nav_support">Destek</a>
         <div class="lang" role="group" aria-label="Dil / Language">
           <button type="button" data-lang="tr" aria-pressed="true">TR</button>
@@ -429,10 +447,62 @@
       </div>
     </section>
 
-    <section id="destek">
+    <section id="sss">
       <div class="wrap">
         <div class="sec-head">
           <span class="num">04</span>
+          <h2 data-i18n="h_faq">Sık sorulan sorular</h2>
+          <p data-i18n="p_faq">Aradığın cevap burada yoksa öneri kutusundan ya da e-postayla sor.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary data-i18n="q1">Oyun ücretsiz mi?</summary>
+            <p data-i18n="a1">Evet. KodTycoon ücretsizdir. İsteğe bağlı ödüllü reklamlar ve kozmetik / konfor paketleri vardır; oyunu bitirmek için hiçbirini almak gerekmez.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">İnternetsiz oynanır mı?</summary>
+            <p data-i18n="a2">Evet, oyun tamamen çevrimdışı oynanır. Yalnızca reklam izlemek, satın alma yapmak ve geri bildirim göndermek için internet gerekir.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3">Oyun kapalıyken de kazanıyor muyum?</summary>
+            <p data-i18n="a3">Evet. Oyuna döndüğünde, yokken geçen süre için en çok 6 saatlik çevrimdışı kazanç alırsın (çevrimiçi kazancın dörtte biri hızında). İstersen ödüllü reklamla bu kazancı 3 katına çıkarabilirsin.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4">Kaydım nerede tutuluyor? Telefon değiştirirsem ne olur?</summary>
+            <p data-i18n="a4">Kayıt yalnızca kendi cihazında tutulur, hesap gerekmez. Telefon değiştirmeden önce Ayarlar → Kayıt Kopyala ile kayıt kodunu al, yeni cihazda Ayarlar → Kayıt Yükle ile yapıştır. Uygulamayı silmek veya verilerini temizlemek kaydı da siler.</p>
+          </details>
+          <details>
+            <summary data-i18n="q5">Satın aldığım paket kayboldu, ne yapmalıyım?</summary>
+            <p data-i18n="a5">Ayarlar → Satın Alımları Geri Yükle düğmesine bas. Satın alımlar Google Play hesabına bağlıdır; aynı hesapla giriş yaptığın her cihazda geri yüklenir.</p>
+          </details>
+          <details>
+            <summary data-i18n="q6">Reklamları kapatabilir miyim?</summary>
+            <p data-i18n="a6">Oyunda zorla gösterilen reklam yoktur; reklamlar yalnızca sen ödül için izlemek istediğinde açılır. Reklamsız Patron Paketi ile tüm reklamlı ödüller reklamsız alınır.</p>
+          </details>
+          <details>
+            <summary data-i18n="q7">Halka arz (IPO) ne işe yarar?</summary>
+            <p data-i18n="a7">Halka arz şirketini sıfırlar ama kalıcı Hisse kazandırır. Hisselerle Yönetim Kurulu ağacından kalıcı yetenekler açar ve her yeni turda daha güçlü başlarsın.</p>
+          </details>
+          <details>
+            <summary data-i18n="q8">Dili nasıl değiştiririm?</summary>
+            <p data-i18n="a8">Ayarlar → Dil satırından Türkçe ile İngilizce arasında anında geçiş yapabilirsin; kaydın etkilenmez.</p>
+          </details>
+          <details>
+            <summary data-i18n="q9">Hata buldum, nasıl bildiririm?</summary>
+            <p data-i18n="a9">Oyunda Ayarlar → Hata Bildir / Öneri Yap'ı kullan ya da bu sayfadaki öneri kutusuna yaz. Hatanın hangi ekranda olduğunu yazman çözmeyi hızlandırır.</p>
+          </details>
+          <details>
+            <summary data-i18n="q10">Verilerimi nasıl silerim?</summary>
+            <p data-i18n="a10">Oyun içinde Ayarlar → Kaydı sıfırla ile tüm ilerlemeni silebilirsin. Bize gönderdiğin bir mesajın silinmesini istersen aşağıdaki veri silme bağlantısından yaz.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="destek">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="num">05</span>
           <h2 data-i18n="h_support">Destek</h2>
           <p data-i18n="p_support">Bir sorun mu var ya da önerin mi? Yaz, okuyorum.</p>
         </div>
@@ -501,7 +571,18 @@
         nav_idea: 'Ideas', h_idea: 'Idea box', p_idea: 'What should be added or fixed? Write it — it goes straight to the developer.',
         f_kind: 'Topic', k_idea: 'Suggestion', k_bug: 'Bug report', k_other: 'Other',
         f_msg: 'Your message', f_mail: 'Email', f_opt: '(optional, if you want a reply)', f_send: 'Send',
-        f_fine: 'Your message is delivered by email through the FormSubmit service. See the privacy policy for details.'
+        f_fine: 'Your message is delivered by email through the FormSubmit service. See the privacy policy for details.',
+        nav_faq: 'FAQ', h_faq: 'FAQ', p_faq: "Can't find your answer? Ask through the idea box or by email.",
+        q1: 'Is the game free?', a1: 'Yes. KodTycoon is free to play. It has optional rewarded ads and cosmetic / comfort packs; none of them are needed to finish the game.',
+        q2: 'Can I play offline?', a2: 'Yes, the game is fully playable offline. Internet is only needed to watch ads, make purchases and send feedback.',
+        q3: 'Do I earn while the game is closed?', a3: 'Yes. When you come back you receive offline earnings for up to 6 hours of absence (at a quarter of your online rate). You can triple them by watching a rewarded ad.',
+        q4: 'Where is my save stored? What if I change phones?', a4: 'Your save lives only on your device; no account is needed. Before switching phones, use Settings → Export Save to get your save code, then Settings → Import Save on the new device. Uninstalling the app or clearing its data also deletes the save.',
+        q5: 'My purchased pack is missing. What should I do?', a5: 'Tap Settings → Restore Purchases. Purchases are tied to your Google Play account and restore on any device signed in with the same account.',
+        q6: 'Can I turn off ads?', a6: 'There are no forced ads; ads only play when you choose to watch one for a reward. The Ad-Free Boss Bundle lets you claim every ad reward without watching ads.',
+        q7: 'What does going public (IPO) do?', a7: 'An IPO resets your company but awards permanent Shares. Spend them on the Board tree to unlock permanent perks and start every new run stronger.',
+        q8: 'How do I change the language?', a8: 'Switch between English and Turkish instantly in Settings → Language; your save is not affected.',
+        q9: 'I found a bug. How do I report it?', a9: "Use Settings → Report a Bug / Send an Idea in the game, or write in this page's idea box. Telling us which screen it happened on helps a lot.",
+        q10: 'How do I delete my data?', a10: 'Use Settings → Reset save in the game to erase all progress. To have a message you sent us deleted, use the data deletion link below.'
       };
       var PH = {
         tr: { ph_msg: 'Örn. Uzay üssüne yeni bir oda gelsin…', ph_mail: 'ornek@gmail.com' },
