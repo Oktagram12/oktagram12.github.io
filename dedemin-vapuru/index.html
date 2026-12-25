@@ -45,6 +45,11 @@
 <footer class="alt"><p><span lang="tr">Sorunu ya da önerini yaz, okuyorum:</span><span lang="en">Write with a problem or an idea, I read them all:</span> <a href="mailto:kodtycoon.support@gmail.com?subject=Dedemin%20Vapuru">kodtycoon.support@gmail.com</a></p>
 <p><a href="privacy.html"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a> <a href="mailto:kodtycoon.support@gmail.com?subject=Dedemin%20Vapuru%20-%20Veri%20silme"><span lang="tr">Veri silme talebi</span><span lang="en">Data deletion request</span></a> <a href="../"><span lang="tr">Diğer oyunlarım</span><span lang="en">My other games</span></a></p></footer>
 <script>
+// Diğer yılların çizimleri önceden yüklenir, yıl değişince vapur boş kalmasın
+var onYukle = [];
+addEventListener('load', function () {
+    [1, 2, 3].forEach(function (d) { ['gemi', 'siluet', 'gok', 'ufuk', 'dalga', 'duman'].forEach(function (f) { var i = new Image(); i.src = 'img/' + f + '-' + d + '.svg'; onYukle.push(i); }); });
+});
 document.querySelectorAll('.bilet').forEach(function (b) {
     b.onclick = function () {
         document.getElementById('bogaz').dataset.d = b.dataset.yil;
