@@ -1,0 +1,15 @@
+/* Oyunlarım: iki sayfanın ortak yazı, dil ve bağlantı kuralları */
+@font-face { font-family: 'Jersey 10'; src: url(font/jersey10-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; font-display: swap; }
+@font-face { font-family: 'Jersey 10'; src: url(font/jersey10-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; font-display: swap; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 18px/1.6 Georgia, 'Times New Roman', serif; }
+h1, h2, h3 { margin: 0; font-family: 'Jersey 10', Georgia, serif; font-weight: 400; line-height: 1; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+img { display: block; }
+html[lang="tr"] [lang="en"], html[lang="en"] [lang="tr"] { display: none; }
+.dil { display: flex; margin: 0; }
+.dil button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; opacity: .75; }
+.dil button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #e6b844; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }

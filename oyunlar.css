@@ -1,0 +1,23 @@
+/* Oyunlarım ana sayfası: her oyun kendi dünyasında bir bant */
+.bas { display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(18px, 5vw, 72px); }
+.bas h1 { font-size: clamp(40px, 5vw, 60px); color: #8f2a20; }
+.oyun { position: relative; display: block; height: clamp(440px, 62vh, 620px); overflow: hidden; color: #fbf3d6; text-decoration: none; }
+.oyun:focus-visible { outline-offset: -6px; }
+.oyun .bogaz { --ufuk: 64%; position: absolute; inset: 0; height: auto; max-height: none; }
+.tanit { position: absolute; z-index: 2; top: clamp(28px, 7vh, 70px); left: clamp(18px, 5vw, 72px); padding-right: 18px; text-shadow: 2px 2px 0 #1b2436; }
+.tanit h2 { margin-bottom: 12px; font-size: clamp(52px, 7vw, 96px); line-height: .88; text-shadow: 4px 4px 0 #1b2436; }
+.tanit p { font-size: 20px; }
+.git { display: inline-flex; align-items: center; min-height: 48px; margin-top: 20px; padding: 0 20px; background: #fbf3d6; color: #3b2418; font: 400 26px/1 'Jersey 10', Georgia, serif; text-shadow: none; }
+.oyun:hover .git { background: #ffe08a; }
+.kod { background: #070b16; }
+.kod .tanit h2 { color: #38bdf8; }
+.kod .tanit { text-shadow: none; }
+.kod .tanit h2 { text-shadow: 4px 4px 0 #0c4a6e; }
+.kod .git { background: #f59e0b; color: #1b1305; }
+.kod img { position: absolute; right: 7%; top: 44px; width: clamp(230px, 30vw, 400px); height: auto; border: 4px solid #38bdf8; }
+@media (max-width: 760px) {
+    .oyun { height: 520px; }
+    .kod { height: 600px; }
+    .kod img { top: 300px; right: 18px; }
+    .tanit h2 { font-size: 14vw; }
+}

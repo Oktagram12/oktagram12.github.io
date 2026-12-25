@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KodTycoon — Pixel Idle Software Tycoon</title>
+  <meta name="description" content="KodTycoon: Yurt odasından uzay üssüne piksel-art yazılım şirketi kurma oyunu. Android için. / A pixel-art software startup idle tycoon for Android." />
+  <meta name="theme-color" content="#060911" />
+  <link rel="icon" type="image/png" href="./img/icon-512.png" />
+  <link rel="apple-touch-icon" href="./img/icon-512.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KodTycoon — Pixel Idle Software Tycoon" />
+  <meta property="og:description" content="Yurt odasından uzay üssüne! Piksel yazılım şirketi kur, kodla ve halka açıl." />
+  <meta property="og:image" content="https://oktagram12.github.io/kodtycoon/img/og.png" />
+  <meta property="og:url" content="https://oktagram12.github.io/kodtycoon/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #060911;
+      --bg: #0a1020;
+      --panel: #0f172a;
+      --panel-hi: #1e293b;
+      --line: #22304a;
+      --text: #e2e8f0;
+      --muted: #8b9ab3;
+      --cyan: #38bdf8;
+      --cyan-d: #0ea5e9;
+      --orange: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --head: 'Jersey 10', 'JetBrains Mono', monospace;
+      --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--ink); color: var(--text);
+      font-family: var(--mono); font-size: 15px; line-height: 1.65;
+      background-image:
+        linear-gradient(rgba(56,189,248,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+    a { color: var(--cyan); }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    /* Üst çubuk */
+    header.top {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(6,9,17,.92); border-bottom: 2px solid var(--line);
+      backdrop-filter: blur(6px);
+    }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand img { width: 34px; height: 34px; border: 2px solid var(--line); }
+    .brand b { font-family: var(--head); font-size: 28px; font-weight: 400; letter-spacing: 1px; line-height: 1; }
+    .brand b span { color: var(--orange); }
+    nav.links { display: flex; align-items: center; gap: 18px; }
+    nav.links a { color: var(--muted); text-decoration: none; font-size: 13px; }
+    nav.links a:hover { color: var(--text); }
+    .lang { display: flex; border: 2px solid var(--line); }
+    .lang button {
+      font: 700 12px var(--mono); background: transparent; color: var(--muted);
+      border: 0; padding: 6px 10px; cursor: pointer; min-height: 32px;
+    }
+    .lang button[aria-pressed="true"] { background: var(--cyan-d); color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 64px 0 56px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .prompt { color: var(--green); font-size: 14px; margin: 0 0 14px; }
+    .prompt::after { content: '_'; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    h1 {
+      font-family: var(--head); font-weight: 400; margin: 0;
+      font-size: clamp(64px, 11vw, 120px); line-height: .85; letter-spacing: 2px;
+      color: var(--cyan); text-shadow: 4px 4px 0 #0b3b5a;
+    }
+    h1 span { color: var(--orange); text-shadow: 4px 4px 0 #6b3d05; }
+    .bars { display: flex; gap: 6px; margin: 22px 0 20px; max-width: 520px; }
+    .bars i { height: 4px; flex: 3; background: var(--cyan); }
+    .bars i:nth-child(2) { flex: 2; background: var(--orange); }
+    .bars i:nth-child(3) { flex: 1.4; background: var(--green); }
+    .tagline { font-size: clamp(17px, 2.2vw, 21px); font-weight: 700; margin: 0 0 12px; letter-spacing: .5px; }
+    .lead { color: var(--muted); margin: 0 0 26px; max-width: 520px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px;
+      font: 700 14px var(--mono); text-decoration: none; border: 2px solid; cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink); transition: transform .08s steps(2);
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn.play { background: var(--panel); border-color: var(--green); color: var(--text); }
+    .btn.play small { display: block; font-size: 10px; color: var(--green); letter-spacing: 1px; font-weight: 600; }
+    .btn.play svg { width: 22px; height: 22px; flex: none; }
+    .btn.ghost { border-color: var(--line); color: var(--muted); background: transparent; }
+    .btn.ghost:hover { color: var(--text); border-color: var(--cyan); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border: 2px solid var(--line); background: var(--panel); color: var(--muted); }
+    .chip::before { content: '■ '; color: var(--green); }
+    .chip:nth-child(2)::before { color: var(--orange); }
+    .chip:nth-child(3)::before { color: var(--cyan); }
+
+    .phone {
+      justify-self: center; width: 100%; max-width: 320px; position: relative;
+      border: 3px solid var(--cyan); background: var(--panel); padding: 8px;
+      box-shadow: 10px 10px 0 #0b3b5a;
+    }
+    .phone::before, .phone::after {
+      content: ''; position: absolute; width: 18px; height: 18px; border: 3px solid var(--orange);
+    }
+    .phone::before { top: -12px; left: -12px; border-right: 0; border-bottom: 0; }
+    .phone::after { bottom: -12px; right: -12px; border-left: 0; border-top: 0; border-color: var(--green); }
+    .phone img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; image-rendering: auto; }
+
+    /* Bölümler */
+    section { padding: 56px 0; scroll-margin-top: 50px; }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; }
+    h2 { font-family: var(--head); font-weight: 400; font-size: clamp(38px, 5vw, 52px); line-height: 1; margin: 0; letter-spacing: 1px; }
+    .sec-head .num { color: var(--orange); font-size: 13px; font-weight: 700; }
+    .sec-head p { color: var(--muted); margin: 0; font-size: 14px; flex-basis: 100%; }
+
+    /* Aşama yolu */
+    .path { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-bottom: 10px; }
+    .path li {
+      list-style: none; background: var(--panel); border: 2px solid var(--line);
+      padding: 10px 6px 8px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.3;
+      min-height: 72px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .path li b { display: block; font-family: var(--head); font-weight: 400; font-size: 24px; color: var(--cyan); line-height: 1; }
+    .path li:first-child { border-color: var(--green); }
+    .path li:first-child b { color: var(--green); }
+    .path li:last-child { border-color: var(--orange); }
+    .path li:last-child b { color: var(--orange); }
+    .path { padding: 0; margin-top: 0; }
+
+    /* Özellik kartları */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: var(--panel); border: 2px solid var(--line); padding: 22px; position: relative; }
+    .card::before { content: ''; position: absolute; left: -2px; top: -2px; width: 34px; height: 4px; background: var(--c, var(--cyan)); }
+    .card h3 { font-family: var(--head); font-weight: 400; font-size: 30px; line-height: 1; margin: 0 0 10px; color: var(--c, var(--cyan)); letter-spacing: .5px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card ul { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; }
+    .card li { padding-left: 16px; position: relative; color: var(--text); }
+    .card li::before { content: '›'; position: absolute; left: 0; color: var(--c, var(--cyan)); font-weight: 700; }
+
+    /* Ekran görüntüleri */
+    .shots {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr);
+      gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px;
+      scrollbar-color: var(--cyan-d) var(--panel);
+    }
+    .shots figure { margin: 0; scroll-snap-align: start; border: 2px solid var(--line); background: var(--panel); padding: 6px; }
+    .shots img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; image-rendering: auto; }
+
+    /* Destek */
+    .support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .support a.card { text-decoration: none; color: var(--text); display: block; }
+    .support a.card:hover { border-color: var(--c, var(--cyan)); }
+    .support .card .go { display: block; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--c, var(--cyan)); word-break: break-all; }
+
+    footer.bottom { border-top: 2px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+    footer.bottom .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer.bottom a { color: var(--muted); }
+    footer.bottom a:hover { color: var(--text); }
+    footer.bottom nav { display: flex; gap: 18px; flex-wrap: wrap; }
+
+    [data-en] { }
+    html[lang="en"] [data-tr-only] { display: none; }
+
+    @media (max-width: 860px) {
+      .hero { padding: 40px 0 32px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+      .phone { max-width: 260px; }
+      .path { grid-template-columns: repeat(5, 1fr); }
+      .grid, .support { grid-template-columns: 1fr; }
+      nav.links a { display: none; }
+    }
+    @media (max-width: 420px) {
+      .wrap { padding: 0 16px; }
+      .path li { font-size: 10px; padding: 8px 3px; }
+      .path li b { font-size: 20px; }
+      .btn { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .prompt::after { animation: none; }
+      .btn { transition: none; }
+    }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+    /* SSS */
+    .faq { display: grid; gap: 10px; max-width: 820px; }
+    .faq details { background: var(--panel); border: 2px solid var(--line); }
+    .faq details[open] { border-color: var(--cyan-d); }
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 14px 48px 14px 18px; position: relative;
+      font-weight: 700; font-size: 14.5px; min-height: 48px; display: flex; align-items: center;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: '+'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      font: 400 28px var(--head); color: var(--orange); line-height: 1;
+    }
+    .faq details[open] summary::after { content: '−'; color: var(--cyan); }
+    .faq summary:hover { color: var(--cyan); }
+    .faq details p { margin: 0; padding: 0 18px 16px; color: var(--muted); font-size: 14px; border-top: 2px dashed var(--line); padding-top: 12px; }
+
+    /* Öneri formu */
+    .idea { background: var(--panel); border: 2px solid var(--line); padding: 24px; position: relative; max-width: 760px; }
+    .idea::before { content: ''; position: absolute; left: -2px; top: -2px; width: 34px; height: 4px; background: var(--orange); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .kind { border: 0; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .kind legend { font-size: 13px; color: var(--muted); margin-bottom: 8px; padding: 0; }
+    .kind label { position: relative; cursor: pointer; }
+    .kind input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .kind span {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 2px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--muted); background: var(--bg);
+    }
+    .kind input:checked + span { border-color: var(--orange); color: var(--ink); background: var(--orange); }
+    .kind input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .field { display: block; margin-bottom: 16px; }
+    .field > span { display: block; font-size: 13px; color: var(--text); font-weight: 600; margin-bottom: 6px; }
+    .field em { font-style: normal; color: var(--muted); font-weight: 400; }
+    .field textarea, .field input {
+      width: 100%; font: 14px var(--mono); color: var(--text); background: var(--ink);
+      border: 2px solid var(--line); padding: 10px 12px; border-radius: 0; resize: vertical; min-height: 44px;
+    }
+    .field textarea:focus, .field input:focus { outline: none; border-color: var(--cyan); }
+    .field textarea::placeholder, .field input::placeholder { color: #4b5b75; }
+    .count { display: block; text-align: right; color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .idea-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .btn.send { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+    .btn.send:hover { background: #fbbf24; }
+    .btn.send[disabled] { opacity: .6; cursor: progress; }
+    .fine { color: var(--muted); font-size: 12px; margin: 0; flex: 1 1 240px; }
+    .fine a { color: var(--muted); }
+    .idea-status { margin: 14px 0 0; font-size: 14px; font-weight: 700; min-height: 1em; }
+    .idea-status.ok { color: var(--green); }
+    .idea-status.err { color: var(--red); }
+    .idea.sent .field, .idea.sent .kind, .idea.sent .idea-foot { display: none; }
+    .idea.sent .idea-status { margin: 0; font-size: 16px; }
+
+    /* Hareketli piksel arka plan */
+    #px-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
+    body { background-color: transparent; }
+    html { background: var(--ink); }
+
+    /* Büyütülebilir görseller */
+    .zoomable { cursor: zoom-in; transition: transform .12s steps(3), border-color .12s steps(2); }
+    .shots figure:hover, .phone:hover { border-color: var(--cyan); }
+    .shots figure:hover .zoomable { transform: translateY(-3px); }
+    .zoom-hint {
+      position: absolute; right: 14px; bottom: 14px; background: var(--ink); border: 2px solid var(--cyan);
+      color: var(--cyan); font: 700 11px var(--mono); padding: 3px 8px; pointer-events: none;
+    }
+    .shots figure { position: relative; }
+    .shots figure .zoom-hint { right: 12px; bottom: 12px; opacity: 0; transition: opacity .12s steps(2); }
+    .shots figure:hover .zoom-hint, .shots figure:focus-within .zoom-hint { opacity: 1; }
+
+    .lb {
+      position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+      background: rgba(6,9,17,.94); padding: 56px 16px 24px;
+    }
+    .lb.open { display: flex; }
+    .lb figure { margin: 0; position: relative; display: flex; flex-direction: column; align-items: center; }
+    .lb img {
+      height: calc(100vh - 110px); width: auto; max-width: min(88vw, 560px); object-fit: contain;
+      border: 3px solid var(--cyan); box-shadow: 8px 8px 0 #0b3b5a; image-rendering: auto;
+      animation: lbIn .18s steps(3);
+    }
+    @keyframes lbIn { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+    .lb figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .lb button {
+      position: absolute; font: 700 22px var(--mono); background: var(--panel); color: var(--text);
+      border: 2px solid var(--line); width: 48px; height: 48px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+    }
+    .lb button:hover { border-color: var(--cyan); color: var(--cyan); }
+    .lb .lb-x { top: 12px; right: 12px; }
+    .lb .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+    .lb .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 640px) {
+      .lb .lb-prev, .lb .lb-next { top: auto; bottom: 12px; transform: none; }
+      .lb img { height: auto; max-height: calc(100vh - 160px); width: 88vw; }
+      .lb { padding-bottom: 72px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lb img { animation: none; }
+      .zoomable, .zoom-hint { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="px-bg" aria-hidden="true"></canvas>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#">
+        <img src="./img/icon-512.png" alt="" width="34" height="34" />
+        <b>KOD<span>TYCOON</span></b>
+      </a>
+      <nav class="links" aria-label="Menü">
+        <a href="#oyun" data-i18n="nav_game">Oyun</a>
+        <a href="#gorseller" data-i18n="nav_shots">Görseller</a>
+        <a href="#oneri" data-i18n="nav_idea">Öneri</a>
+        <a href="#sss" data-i18n="nav_faq">SSS</a>
+        <a href="#destek" data-i18n="nav_support">Destek</a>
+        <div class="lang" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="prompt">&gt; ./start_empire.sh --idle</p>
+          <h1>KOD<span>TYCOON</span></h1>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="tagline" data-i18n="tagline">Yurt odasından uzay üssüne.</p>
+          <p class="lead" data-i18n="lead">Tek bir laptopla başla; ekip kur, SaaS ürünleri çıkar, Prod krizlerini atlat ve şirketini halka arz et. Yaşayan piksel-art ofislerde geçen bir yazılım şirketi idle-tycoon oyunu.</p>
+          <div class="ctas">
+            <span class="btn play" role="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#10b981" d="M4 3h2v2H4zM6 5h2v2H6zM8 7h2v2H8zM10 9h2v2h-2zM12 11h2v2h-2zM10 13h2v2h-2zM8 15h2v2H8zM6 17h2v2H6zM4 19h2v2H4zM4 5h2v14H4z"/></svg>
+              <span><small data-i18n="soon">YAKINDA</small>Google Play</span>
+            </span>
+            <a class="btn ghost" href="#gorseller" data-i18n="see_shots">Ekran görüntüleri ↓</a>
+          </div>
+          <div class="chips">
+            <span class="chip" data-i18n="chip_offline">Çevrimdışı oynanır</span>
+            <span class="chip" data-i18n="chip_stages">10 aşama · 26 oda</span>
+            <span class="chip" data-i18n="chip_lang">Türkçe / English</span>
+          </div>
+        </div>
+        <div class="phone">
+          <img data-shot="03-kule" src="./img/tr-03-kule.webp" width="540" height="960" alt="KodTycoon oyun ekranı: teknoloji kulesinde çalışan piksel ekip" />
+        </div>
+      </div>
+    </section>
+
+    <section id="oyun">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="num">01</span>
+          <h2 data-i18n="h_path">Yurttan yörüngeye</h2>
+          <p data-i18n="p_path">Her aşama kendi binası, gün döngüsü ve havasıyla gelir.</p>
+        </div>
+        <ol class="path">
+          <li><b>01</b><span data-i18n="s1">Yurt</span></li>
+          <li><b>02</b><span data-i18n="s2">Ev ofisi</span></li>
+          <li><b>03</b><span data-i18n="s3">Garaj</span></li>
+          <li><b>04</b><span data-i18n="s4">Kuluçka</span></li>
+          <li><b>05</b><span data-i18n="s5">Teknokent</span></li>
+          <li><b>06</b><span data-i18n="s6">Stüdyo</span></li>
+          <li><b>07</b><span data-i18n="s7">Plaza</span></li>
+          <li><b>08</b><span data-i18n="s8">Kule</span></li>
+          <li><b>09</b><span data-i18n="s9">Vadi</span></li>
+          <li><b>10</b><span data-i18n="s10">Uzay üssü</span></li>
+        </ol>
+
+        <div class="grid" style="margin-top:28px">
+          <article class="card" style="--c: var(--cyan)">
+            <h3 data-i18n="f1_t">Şirketini büyüt</h3>
+            <p data-i18n="f1_p">Stajyerden kıdemli mimara ekibini kur, ihaleleri teslim et, kendi SaaS ürünlerini çıkar.</p>
+          </article>
+          <article class="card" style="--c: var(--orange)">
+            <h3 data-i18n="f2_t">Krizleri atlat</h3>
+            <p data-i18n="f2_p">SQL Injection, merge conflict, bellek sızıntısı… 12 Prod krizi, DDoS savunması ve ısınan sunucular.</p>
+          </article>
+          <article class="card" style="--c: var(--green)">
+            <h3 data-i18n="f3_t">Halka arz et</h3>
+            <p data-i18n="f3_p">IPO yap, şirket kültürünü seç, Yönetim Kurulu ağacından kalıcı yetenekler aç ve her turda daha güçlü başla.</p>
+          </article>
+          <article class="card" style="--c: #a78bfa">
+            <h3 data-i18n="f4_t">Yaşayan ofis</h3>
+            <p data-i18n="f4_p">Gün döngüsü, yağmur, ofis kedisi Pati, mini bot Byte ve kendi CEO odan. Lo-fi ve synthwave müzikler eşliğinde.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gorseller">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="num">02</span>
+          <h2 data-i18n="h_shots">Ekran görüntüleri</h2>
+          <p data-i18n="p_shots">Kaydırarak göz at.</p>
+        </div>
+        <div class="shots" tabindex="0" aria-label="Ekran görüntüleri">
+          <figure><img data-shot="01-yurt" src="./img/tr-01-yurt.webp" width="540" height="960" loading="lazy" alt="Yurt odası" /></figure>
+          <figure><img data-shot="02-kulucka-yagmur" src="./img/tr-02-kulucka-yagmur.webp" width="540" height="960" loading="lazy" alt="Yağmurlu kuluçka merkezi" /></figure>
+          <figure><img data-shot="03-kule" src="./img/tr-03-kule.webp" width="540" height="960" loading="lazy" alt="Teknoloji kulesi" /></figure>
+          <figure><img data-shot="04-uzay" src="./img/tr-04-uzay.webp" width="540" height="960" loading="lazy" alt="Uzay veri üssü" /></figure>
+          <figure><img data-shot="05-kurul" src="./img/tr-05-kurul.webp" width="540" height="960" loading="lazy" alt="Yönetim Kurulu ağacı" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="oneri">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="num">03</span>
+          <h2 data-i18n="h_idea">Öneri kutusu</h2>
+          <p data-i18n="p_idea">Oyuna ne eklensin, ne düzelsin? Yaz, doğrudan geliştiriciye ulaşır.</p>
+        </div>
+        <form class="idea" id="idea-form" action="https://formsubmit.co/kodtycoon.support@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="KodTycoon sitesi: yeni mesaj" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://oktagram12.github.io/kodtycoon/?gonderildi=1#oneri" />
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="Dil" id="idea-lang" value="tr" />
+
+          <fieldset class="kind">
+            <legend data-i18n="f_kind">Konu</legend>
+            <label><input type="radio" name="Tür" value="Öneri" checked /><span data-i18n="k_idea">Öneri</span></label>
+            <label><input type="radio" name="Tür" value="Hata" /><span data-i18n="k_bug">Hata bildirimi</span></label>
+            <label><input type="radio" name="Tür" value="Diğer" /><span data-i18n="k_other">Diğer</span></label>
+          </fieldset>
+
+          <label class="field">
+            <span data-i18n="f_msg">Mesajın</span>
+            <textarea name="Mesaj" id="idea-msg" rows="5" maxlength="2000" required data-ph="ph_msg" placeholder="Örn. Uzay üssüne yeni bir oda gelsin…"></textarea>
+            <small class="count"><b id="idea-count">0</b> / 2000</small>
+          </label>
+
+          <label class="field">
+            <span><span data-i18n="f_mail">E-posta</span> <em data-i18n="f_opt">(isteğe bağlı, cevap istersen)</em></span>
+            <input type="email" name="email" maxlength="120" autocomplete="email" data-ph="ph_mail" placeholder="ornek@gmail.com" />
+          </label>
+
+          <div class="idea-foot">
+            <button type="submit" class="btn send" id="idea-send"><span data-i18n="f_send">Gönder</span> <span aria-hidden="true">▶</span></button>
+            <p class="fine" data-i18n="f_fine">Mesajın FormSubmit hizmeti üzerinden e-postayla iletilir. Ayrıntılar gizlilik politikasında.</p>
+          </div>
+          <p class="idea-status" id="idea-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="sss">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="num">04</span>
+          <h2 data-i18n="h_faq">Sık sorulan sorular</h2>
+          <p data-i18n="p_faq">Aradığın cevap burada yoksa öneri kutusundan ya da e-postayla sor.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary data-i18n="q1">Oyun ücretsiz mi?</summary>
+            <p data-i18n="a1">Evet. KodTycoon ücretsizdir. İsteğe bağlı ödüllü reklamlar ve kozmetik / konfor paketleri vardır; oyunu bitirmek için hiçbirini almak gerekmez.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">İnternetsiz oynanır mı?</summary>
+            <p data-i18n="a2">Evet, oyun tamamen çevrimdışı oynanır. Yalnızca reklam izlemek, satın alma yapmak ve geri bildirim göndermek için internet gerekir.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3">Oyun kapalıyken de kazanıyor muyum?</summary>
+            <p data-i18n="a3">Evet. Oyuna döndüğünde, yokken geçen süre için en çok 6 saatlik çevrimdışı kazanç alırsın (çevrimiçi kazancın dörtte biri hızında). İstersen ödüllü reklamla bu kazancı 3 katına çıkarabilirsin.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4">Kaydım nerede tutuluyor? Telefon değiştirirsem ne olur?</summary>
+            <p data-i18n="a4">Kayıt yalnızca kendi cihazında tutulur, hesap gerekmez. Telefon değiştirmeden önce Ayarlar → Kayıt Kopyala ile kayıt kodunu al, yeni cihazda Ayarlar → Kayıt Yükle ile yapıştır. Uygulamayı silmek veya verilerini temizlemek kaydı da siler.</p>
+          </details>
+          <details>
+            <summary data-i18n="q5">Satın aldığım paket kayboldu, ne yapmalıyım?</summary>
+            <p data-i18n="a5">Ayarlar → Satın Alımları Geri Yükle düğmesine bas. Satın alımlar Google Play hesabına bağlıdır; aynı hesapla giriş yaptığın her cihazda geri yüklenir.</p>
+          </details>
+          <details>
+            <summary data-i18n="q6">Reklamları kapatabilir miyim?</summary>
+            <p data-i18n="a6">Oyunda zorla gösterilen reklam yoktur; reklamlar yalnızca sen ödül için izlemek istediğinde açılır. Reklamsız Patron Paketi ile tüm reklamlı ödüller reklamsız alınır.</p>
+          </details>
+          <details>
+            <summary data-i18n="q7">Halka arz (IPO) ne işe yarar?</summary>
+            <p data-i18n="a7">Halka arz şirketini sıfırlar ama kalıcı Hisse kazandırır. Hisselerle Yönetim Kurulu ağacından kalıcı yetenekler açar ve her yeni turda daha güçlü başlarsın.</p>
+          </details>
+          <details>
+            <summary data-i18n="q8">Dili nasıl değiştiririm?</summary>
+            <p data-i18n="a8">Ayarlar → Dil satırından Türkçe ile İngilizce arasında anında geçiş yapabilirsin; kaydın etkilenmez.</p>
+          </details>
+          <details>
+            <summary data-i18n="q9">Hata buldum, nasıl bildiririm?</summary>
+            <p data-i18n="a9">Oyunda Ayarlar → Hata Bildir / Öneri Yap'ı kullan ya da bu sayfadaki öneri kutusuna yaz. Hatanın hangi ekranda olduğunu yazman çözmeyi hızlandırır.</p>
+          </details>
+          <details>
+            <summary data-i18n="q10">Verilerimi nasıl silerim?</summary>
+            <p data-i18n="a10">Oyun içinde Ayarlar → Kaydı sıfırla ile tüm ilerlemeni silebilirsin. Bize gönderdiğin bir mesajın silinmesini istersen aşağıdaki veri silme bağlantısından yaz.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="destek">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="num">05</span>
+          <h2 data-i18n="h_support">Destek</h2>
+          <p data-i18n="p_support">Bir sorun mu var ya da önerin mi? Yaz, okuyorum.</p>
+        </div>
+        <div class="support">
+          <a class="card" style="--c: var(--cyan)" href="mailto:kodtycoon.support@gmail.com">
+            <h3 data-i18n="c1_t">E-posta</h3>
+            <p data-i18n="c1_p">Hata bildirimi, kayıt sorunları ve satın alma desteği.</p>
+            <span class="go">kodtycoon.support@gmail.com</span>
+          </a>
+          <a class="card" style="--c: var(--green)" href="../kodtycoon-privacy.html">
+            <h3 data-i18n="c2_t">Gizlilik</h3>
+            <p data-i18n="c2_p">Hangi verilerin neden kullanıldığını açıklayan gizlilik politikası.</p>
+            <span class="go" data-i18n="c2_go">Gizlilik Politikası →</span>
+          </a>
+          <a class="card" style="--c: var(--orange)" href="mailto:kodtycoon.support@gmail.com?subject=KodTycoon%20-%20Veri%20silme%20talebi">
+            <h3 data-i18n="c3_t">Veri silme</h3>
+            <p data-i18n="c3_p">Oyun kaydın cihazında tutulur. Silme talebin için bu bağlantıdan e-posta gönder.</p>
+            <span class="go" data-i18n="c3_go">Talep gönder →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Görsel">
+    <figure>
+      <img id="lb-img" src="" alt="" />
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="lb-prev" aria-label="Önceki">‹</button>
+    <button type="button" class="lb-next" aria-label="Sonraki">›</button>
+    <button type="button" class="lb-x" aria-label="Kapat">×</button>
+  </div>
+
+  <footer class="bottom">
+    <div class="wrap">
+      <span>© 2026 KodTycoon</span>
+      <nav>
+        <a href="../kodtycoon-privacy.html" data-i18n="ft_privacy">Gizlilik Politikası</a>
+        <a href="mailto:kodtycoon.support@gmail.com" data-i18n="ft_contact">İletişim</a>
+        <a href="../app-ads.txt">app-ads.txt</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var EN = {
+        nav_game: 'Game', nav_shots: 'Screenshots', nav_support: 'Support',
+        tagline: 'From dorm room to orbital base.',
+        lead: 'Start with a single laptop: hire a team, ship SaaS products, survive Prod crises and take your company public. A software-startup idle tycoon set in living pixel-art offices.',
+        soon: 'COMING SOON', see_shots: 'Screenshots ↓',
+        chip_offline: 'Plays offline', chip_stages: '10 stages · 26 rooms', chip_lang: 'English / Türkçe',
+        h_path: 'Dorm to orbit', p_path: 'Every stage brings its own building, day cycle and weather.',
+        s1: 'Dorm', s2: 'Home office', s3: 'Garage', s4: 'Incubator', s5: 'Tech park', s6: 'Studio', s7: 'Plaza', s8: 'Tower', s9: 'Valley', s10: 'Space base',
+        f1_t: 'Grow your company', f1_p: 'Hire from intern to senior architect, deliver contracts and launch your own SaaS products.',
+        f2_t: 'Survive the crises', f2_p: 'SQL injection, merge conflicts, memory leaks… 12 Prod crises, DDoS defense and overheating servers.',
+        f3_t: 'Go IPO', f3_p: 'Go public, pick a company culture, unlock permanent perks on the Board tree and start every run stronger.',
+        f4_t: 'A living office', f4_p: 'Day cycle, rain, office cat Pati, mini bot Byte and your own CEO suite. Set to lo-fi and synthwave tunes.',
+        h_shots: 'Screenshots', p_shots: 'Swipe to browse.',
+        h_support: 'Support', p_support: 'Found a bug or have an idea? Write to me, I read everything.',
+        c1_t: 'Email', c1_p: 'Bug reports, save issues and purchase support.',
+        c2_t: 'Privacy', c2_p: 'Our privacy policy explains which data is used and why.', c2_go: 'Privacy Policy →',
+        c3_t: 'Data deletion', c3_p: 'Your save is stored on your device. To request deletion, send an email via this link.', c3_go: 'Send request →',
+        ft_privacy: 'Privacy Policy', ft_contact: 'Contact',
+        nav_idea: 'Ideas', h_idea: 'Idea box', p_idea: 'What should be added or fixed? Write it — it goes straight to the developer.',
+        f_kind: 'Topic', k_idea: 'Suggestion', k_bug: 'Bug report', k_other: 'Other',
+        f_msg: 'Your message', f_mail: 'Email', f_opt: '(optional, if you want a reply)', f_send: 'Send',
+        f_fine: 'Your message is delivered by email through the FormSubmit service. See the privacy policy for details.',
+        nav_faq: 'FAQ', h_faq: 'FAQ', p_faq: "Can't find your answer? Ask through the idea box or by email.",
+        q1: 'Is the game free?', a1: 'Yes. KodTycoon is free to play. It has optional rewarded ads and cosmetic / comfort packs; none of them are needed to finish the game.',
+        q2: 'Can I play offline?', a2: 'Yes, the game is fully playable offline. Internet is only needed to watch ads, make purchases and send feedback.',
+        q3: 'Do I earn while the game is closed?', a3: 'Yes. When you come back you receive offline earnings for up to 6 hours of absence (at a quarter of your online rate). You can triple them by watching a rewarded ad.',
+        q4: 'Where is my save stored? What if I change phones?', a4: 'Your save lives only on your device; no account is needed. Before switching phones, use Settings → Export Save to get your save code, then Settings → Import Save on the new device. Uninstalling the app or clearing its data also deletes the save.',
+        q5: 'My purchased pack is missing. What should I do?', a5: 'Tap Settings → Restore Purchases. Purchases are tied to your Google Play account and restore on any device signed in with the same account.',
+        q6: 'Can I turn off ads?', a6: 'There are no forced ads; ads only play when you choose to watch one for a reward. The Ad-Free Boss Bundle lets you claim every ad reward without watching ads.',
+        q7: 'What does going public (IPO) do?', a7: 'An IPO resets your company but awards permanent Shares. Spend them on the Board tree to unlock permanent perks and start every new run stronger.',
+        q8: 'How do I change the language?', a8: 'Switch between English and Turkish instantly in Settings → Language; your save is not affected.',
+        q9: 'I found a bug. How do I report it?', a9: "Use Settings → Report a Bug / Send an Idea in the game, or write in this page's idea box. Telling us which screen it happened on helps a lot.",
+        q10: 'How do I delete my data?', a10: 'Use Settings → Reset save in the game to erase all progress. To have a message you sent us deleted, use the data deletion link below.'
+      };
+      var PH = {
+        tr: { ph_msg: 'Örn. Uzay üssüne yeni bir oda gelsin…', ph_mail: 'ornek@gmail.com' },
+        en: { ph_msg: 'E.g. Add a new room to the space base…', ph_mail: 'you@example.com' }
+      };
+      window.ktLang = function () { return document.documentElement.lang === 'en' ? 'en' : 'tr'; };
+      var TR = {};
+      document.querySelectorAll('[data-i18n]').forEach(function (el) { TR[el.dataset.i18n] = el.textContent; });
+
+      function set(lang) {
+        var dict = lang === 'en' ? EN : TR;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var v = dict[el.dataset.i18n]; if (v) el.textContent = v;
+        });
+        document.querySelectorAll('[data-ph]').forEach(function (el) { el.placeholder = PH[lang][el.dataset.ph]; });
+        var il = document.getElementById('idea-lang'); if (il) il.value = lang;
+        document.querySelectorAll('img[data-shot]').forEach(function (img) {
+          img.src = './img/' + lang + '-' + img.dataset.shot + '.webp';
+        });
+        document.querySelectorAll('.lang button').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+        });
+        try { localStorage.setItem('kt-lang', lang); } catch (e) {}
+      }
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.addEventListener('click', function () { set(b.dataset.lang); });
+      });
+      var start = null;
+      try { start = localStorage.getItem('kt-lang'); } catch (e) {}
+      if (!start) start = /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
+      if (start === 'en') set('en');
+    })();
+
+    /* Öneri formu: FormSubmit AJAX, başarısız olursa normal form gönderimi */
+    (function () {
+      var f = document.getElementById('idea-form'); if (!f) return;
+      var msg = document.getElementById('idea-msg'), cnt = document.getElementById('idea-count');
+      var st = document.getElementById('idea-status'), btn = document.getElementById('idea-send');
+      var T = {
+        tr: { ok: '✓ Teşekkürler! Mesajın ulaştı.', short: 'Mesaj en az 10 karakter olmalı.', busy: 'Gönderiliyor…', err: 'Gönderilemedi. Tekrar dene ya da kodtycoon.support@gmail.com adresine yaz.', again: 'Yeni mesaj yaz', act: 'Form henüz onaylanmamış: geliştiriciye onay e-postası gönderildi. Onaylandıktan sonra mesajlar ulaşacak.' },
+        en: { ok: '✓ Thanks! Your message was delivered.', short: 'Message must be at least 10 characters.', busy: 'Sending…', err: 'Could not send. Try again or email kodtycoon.support@gmail.com.', again: 'Write another', act: 'This form is not activated yet: an activation email was sent to the developer. Messages will arrive once it is confirmed.' }
+      };
+      function t(k) { return T[window.ktLang()][k]; }
+      msg.addEventListener('input', function () { cnt.textContent = msg.value.length; });
+      function done() {
+        f.classList.add('sent'); st.className = 'idea-status ok'; st.textContent = t('ok');
+        var a = document.createElement('button'); a.type = 'button'; a.className = 'btn ghost'; a.style.marginTop = '14px'; a.textContent = t('again');
+        a.onclick = function () { f.reset(); cnt.textContent = '0'; f.classList.remove('sent'); st.textContent = ''; a.remove(); msg.focus(); };
+        f.appendChild(a);
+      }
+      if (/[?&]gonderildi=1/.test(location.search)) { done(); history.replaceState(null, '', location.pathname + '#oneri'); }
+      var last = 0;
+      f.addEventListener('submit', function (e) {
+        if (f._honey.value) { e.preventDefault(); return; }
+        if (msg.value.trim().length < 10) { e.preventDefault(); st.className = 'idea-status err'; st.textContent = t('short'); msg.focus(); return; }
+        if (!window.fetch || !window.FormData) return; // normal gönderim
+        e.preventDefault();
+        if (Date.now() - last < 15000) return; // çift tıklama / seri gönderim
+        last = Date.now();
+        btn.disabled = true; st.className = 'idea-status'; st.textContent = t('busy');
+        var tur = (f.querySelector('input[name="Tür"]:checked') || {}).value || 'Öneri';
+        f._subject.value = 'KodTycoon sitesi: ' + tur;
+        var data = new FormData(f);
+        if (!String(data.get('email') || '').trim()) data.delete('email');
+        fetch('https://formsubmit.co/ajax/kodtycoon.support@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            btn.disabled = false;
+            var m = String((res.j && res.j.message) || '');
+            if (res.ok && (res.j.success === true || res.j.success === 'true')) done();
+            else if (/activat/i.test(m)) { st.className = 'idea-status ok'; st.textContent = t('act'); }
+            else { st.className = 'idea-status err'; st.textContent = t('err') + (m ? ' (' + m + ')' : ''); last = 0; }
+          })
+          .catch(function () {
+            // AJAX engellendiyse (ağ/CORS) normal form gönderimine düş: FormSubmit kendi sayfasında işler, sonra siteye döner
+            btn.disabled = false; st.className = 'idea-status'; st.textContent = t('busy');
+            HTMLFormElement.prototype.submit.call(f);
+          });
+      });
+    })();
+
+    /* Görsel büyütme (lightbox) */
+    (function () {
+      var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+      var list = Array.prototype.slice.call(document.querySelectorAll('.shots img'));
+      var heroImg = document.querySelector('.phone img');
+      var idx = 0, last = null;
+      function show(i) {
+        idx = (i + list.length) % list.length;
+        var src = list[idx];
+        lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = '';
+        lbImg.src = src.src; lbImg.alt = src.alt;
+        lbCap.textContent = src.alt + '  ·  ' + (idx + 1) + ' / ' + list.length;
+      }
+      function open(i) { last = document.activeElement; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; lb.querySelector('.lb-x').focus(); }
+      function close() { lb.classList.remove('open'); document.body.style.overflow = ''; if (last) last.focus(); }
+      function hook(img, i) {
+        img.classList.add('zoomable'); img.tabIndex = 0; img.setAttribute('role', 'button');
+        img.addEventListener('click', function () { open(i); });
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+        var hint = document.createElement('span'); hint.className = 'zoom-hint'; hint.textContent = '⤢';
+        img.parentNode.appendChild(hint);
+      }
+      list.forEach(hook);
+      if (heroImg) {
+        var hi = list.findIndex(function (x) { return x.dataset.shot === heroImg.dataset.shot; });
+        hook(heroImg, hi < 0 ? 0 : hi);
+      }
+      lb.querySelector('.lb-x').addEventListener('click', close);
+      lb.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
+      lb.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'ArrowRight') show(idx + 1);
+      });
+      var sx = null;
+      lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', function (e) {
+        if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+        if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+      });
+    })();
+
+    /* Hareketli piksel arka plan: yavaş akan veri pikselleri, yanıp sönen yıldızlar, ara sıra kayan yıldız */
+    (function () {
+      var cv = document.getElementById('px-bg'); if (!cv || !cv.getContext) return;
+      var ctx = cv.getContext('2d');
+      var P = 4; // tek piksel boyutu (ekran px)
+      var COLS = ['#38bdf8', '#f59e0b', '#10b981', '#a78bfa', '#e2e8f0'];
+      var W, H, stars = [], drops = [], comet = null;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function rnd(a, b) { return a + Math.random() * (b - a); }
+      function pick(a) { return a[(Math.random() * a.length) | 0]; }
+      function resize() {
+        W = Math.ceil(innerWidth / P); H = Math.ceil(innerHeight / P);
+        cv.width = W; cv.height = H;
+        var n = Math.round(W * H / 260);
+        stars = []; for (var i = 0; i < n; i++) stars.push({ x: (Math.random() * W) | 0, y: (Math.random() * H) | 0, c: pick(COLS), ph: Math.random() * 6.28, sp: rnd(.6, 1.8) });
+        var m = Math.max(6, Math.round(W / 14));
+        drops = []; for (var j = 0; j < m; j++) drops.push(newDrop(true));
+      }
+      function newDrop(anyY) {
+        return { x: (Math.random() * W) | 0, y: anyY ? Math.random() * H : -rnd(2, 20), v: rnd(.05, .18), len: (rnd(3, 9)) | 0, c: Math.random() < .7 ? '#38bdf8' : pick(['#10b981', '#f59e0b']) };
+      }
+      var t0 = performance.now(), acc = 0;
+      function frame(now) {
+        var dt = Math.min(100, now - t0); t0 = now; acc += dt;
+        if (acc < 66) { req(); return; } // ~15 fps: piksel-art hissi + düşük pil tüketimi
+        var step = acc / 16.7; acc = 0;
+        var t = now / 1000;
+        ctx.clearRect(0, 0, W, H);
+        // yıldızlar: steps benzeri yanıp sönme
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i], k = Math.sin(t * s.sp + s.ph);
+          if (k < -.2) continue;
+          ctx.globalAlpha = k > .7 ? .55 : .22;
+          ctx.fillStyle = s.c; ctx.fillRect(s.x, s.y, 1, 1);
+        }
+        // akan veri pikselleri (dikey iz)
+        for (var j = 0; j < drops.length; j++) {
+          var d = drops[j]; d.y += d.v * step;
+          var hy = Math.floor(d.y);
+          for (var q = 0; q < d.len; q++) {
+            ctx.globalAlpha = (1 - q / d.len) * .28;
+            ctx.fillStyle = d.c; ctx.fillRect(d.x, hy - q, 1, 1);
+          }
+          if (hy - d.len > H) drops[j] = newDrop(false);
+        }
+        // kayan yıldız
+        if (!comet && Math.random() < .004 * step) comet = { x: rnd(W * .2, W), y: rnd(0, H * .4), life: 0 };
+        if (comet) {
+          comet.life += step * .6; var cx = Math.floor(comet.x - comet.life), cy = Math.floor(comet.y + comet.life * .5);
+          for (var r = 0; r < 8; r++) { ctx.globalAlpha = .7 * (1 - r / 8); ctx.fillStyle = r < 2 ? '#e2e8f0' : '#38bdf8'; ctx.fillRect(cx + r, cy - Math.floor(r * .5), 1, 1); }
+          if (comet.life > 60 || cx < -10 || cy > H) comet = null;
+        }
+        ctx.globalAlpha = 1;
+        req();
+      }
+      var raf = null;
+      function req() { raf = requestAnimationFrame(frame); }
+      function still() { // hareketi azalt: tek sabit kare
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < stars.length; i++) { var s = stars[i]; ctx.globalAlpha = .25; ctx.fillStyle = s.c; ctx.fillRect(s.x, s.y, 1, 1); }
+        ctx.globalAlpha = 1;
+      }
+      resize();
+      var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { resize(); if (reduce) still(); }, 150); });
+      if (reduce) { still(); return; }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { cancelAnimationFrame(raf); raf = null; } else if (!raf) { t0 = performance.now(); req(); }
+      });
+      req();
+    })();
+  </script>
+</body>
+</html>
