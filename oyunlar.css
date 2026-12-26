@@ -15,9 +15,17 @@
 .kod .tanit h2 { text-shadow: 4px 4px 0 #0c4a6e; }
 .kod .git { background: #f59e0b; color: #1b1305; }
 .kod img { position: absolute; right: 7%; top: 44px; width: clamp(230px, 30vw, 400px); height: auto; border: 4px solid #38bdf8; }
+@font-face { font-family: 'Cinzel'; src: url(surlarin-ardinda/font/Cinzel-Bold.ttf) format('truetype'); font-weight: 700; font-display: swap; }
+.sur { background: #171419; }
+.sur img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.sur::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 20, 25, .88), rgba(23, 20, 25, .5) 45%, transparent 75%); }
+.sur .tanit h2 { max-width: 9em; font: 700 clamp(40px, 5.4vw, 76px)/1 'Cinzel', Georgia, serif; color: #f4d58a; text-shadow: 0 3px 0 #2a120c; }
+.sur .git { background: #d9a441; color: #21160d; }
 @media (max-width: 760px) {
     .oyun { height: 520px; }
     .kod { height: 600px; }
     .kod img { top: 300px; right: 18px; }
     .tanit h2 { font-size: 14vw; }
+    .sur .tanit h2 { font-size: 11vw; }
+    .sur::after { background: linear-gradient(rgba(23, 20, 25, .88), rgba(23, 20, 25, .3) 70%); }
 }
