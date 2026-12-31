@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1b2436">
 <link rel="icon" href="img/ikon.png">
 <link rel="stylesheet" href="../ortak.css?v=2">
-<link rel="stylesheet" href="vapur.css?v=2">
+<link rel="stylesheet" href="vapur.css?v=3">
 <script src="../dil.js?v=2"></script>
 </head>
 <body>
@@ -25,6 +25,9 @@
 <p><span lang="tr">Dedenden kalan vapuru yeniden sefere çıkar. Çay demle, yolcu taşı, Boğaz'ın yetmiş yılını gez.</span><span lang="en">Put your grandfather's ferry back in service. Brew tea, carry passengers and sail through seventy years of the Bosphorus.</span><span lang="de">Bring die Fähre deines Opas wieder in Fahrt. Koch Tee, befördere Fahrgäste und erlebe siebzig Jahre Bosporus.</span><span lang="es">Devuelve al agua el ferri de tu abuelo. Haz té, lleva pasajeros y recorre setenta años del Bósforo.</span></p>
 <p class="yakinda"><span lang="tr">Yakında Google Play'de</span><span lang="en">Coming soon to Google Play</span><span lang="de">Bald bei Google Play</span><span lang="es">Muy pronto en Google Play</span></p></div>
 <div class="yillar"><div class="biletler" role="group" aria-label="Yıl / Year"><button type="button" class="bilet" data-yil="0" aria-pressed="true"><span lang="tr">1953</span><span lang="en">1953</span><span lang="de">1953</span><span lang="es">1953</span></button><button type="button" class="bilet" data-yil="1" aria-pressed="false"><span lang="tr">1968</span><span lang="en">1968</span><span lang="de">1968</span><span lang="es">1968</span></button><button type="button" class="bilet" data-yil="2" aria-pressed="false"><span lang="tr">1986</span><span lang="en">1986</span><span lang="de">1986</span><span lang="es">1986</span></button><button type="button" class="bilet" data-yil="3" aria-pressed="false"><span lang="tr">Bugün</span><span lang="en">Today</span><span lang="de">Heute</span><span lang="es">Hoy</span></button></div><div aria-live="polite"><p class="donem-not" data-not="0"><b><span lang="tr">Kaptan Hamdi</span><span lang="en">Captain Hamdi</span><span lang="de">Kapitän Hamdi</span><span lang="es">Capitán Hamdi</span>.</b> <span lang="tr">Nazlı kömürle, sabırla ve bol çayla yüzer.</span><span lang="en">Nazlı runs on coal, patience and plenty of tea.</span><span lang="de">Die Nazlı fährt mit Kohle, Geduld und viel Tee.</span><span lang="es">El Nazlı navega con carbón, paciencia y mucho té.</span></p><p class="donem-not" data-not="1" hidden><b><span lang="tr">Kaptan Hamdi</span><span lang="en">Captain Hamdi</span><span lang="de">Kapitän Hamdi</span><span lang="es">Capitán Hamdi</span>.</b> <span lang="tr">İkinci baca, köşke bir radyo. Hamdi'nin bıyığına ilk aklar düştü.</span><span lang="en">A second funnel, a radio in the wheelhouse. Hamdi's moustache is turning grey.</span><span lang="de">Ein zweiter Schornstein, ein Radio auf der Brücke. Hamdis Schnurrbart wird langsam grau.</span><span lang="es">Una segunda chimenea y una radio en el puente. A Hamdi le salen canas en el bigote.</span></p><p class="donem-not" data-not="2" hidden><b><span lang="tr">Kaptan Nuri</span><span lang="en">Captain Nuri</span><span lang="de">Kapitän Nuri</span><span lang="es">Capitán Nuri</span>.</b> <span lang="tr">Kazan söküldü, dizel kondu. Nuri babasının pusulasını köşkte bıraktı.</span><span lang="en">The boiler is out, a diesel is in. Nuri kept his father's compass in the wheelhouse.</span><span lang="de">Der Kessel ist raus, ein Diesel ist drin. Den Kompass seines Vaters hat Nuri auf der Brücke gelassen.</span><span lang="es">Fuera la caldera, llega el diésel. Nuri dejó en el puente la brújula de su padre.</span></p><p class="donem-not" data-not="3" hidden><b><span lang="tr">Torun kaptan</span><span lang="en">The grandchild</span><span lang="de">Das Enkelkind</span><span lang="es">El nieto</span>.</b> <span lang="tr">Nazlı artık boydan boya cam. Dümende sen varsın.</span><span lang="en">Nazlı is all glass now. You are at the helm.</span><span lang="de">Die Nazlı ist jetzt rundum aus Glas. Am Steuer stehst du.</span><span lang="es">El Nazlı es ahora todo cristal. Al timón estás tú.</span></p></div></div>
+</section>
+<section class="film"><h2><span lang="tr">Yarım dakikada oyun</span><span lang="en">The game in half a minute</span><span lang="de">Das Spiel in einer halben Minute</span><span lang="es">El juego en medio minuto</span></h2>
+<video id="film" controls playsinline preload="none" width="1280" height="720" aria-label="Tanıtım videosu / Trailer"></video>
 </section>
 <section class="satirlar">
 <article class="satir">
@@ -50,6 +53,17 @@ var onYukle = [];
 addEventListener('load', function () {
     [1, 2, 3].forEach(function (d) { ['gemi', 'siluet', 'gok', 'ufuk', 'dalga', 'duman'].forEach(function (f) { var i = new Image(); i.src = 'img/' + f + '-' + d + '.svg'; onYukle.push(i); }); });
 });
+// Tanıtım videosu: ziyaretçinin dilinde; telefonda dikey, geniş ekranda yatay. Oynatmaya basılmadan yalnız kapak resmi iner.
+var film = document.getElementById('film'), dar = matchMedia('(max-width: 760px)');
+function filmKur() {
+    var ad = 'video/' + (dar.matches ? 'dikey' : 'yatay') + '-' + document.documentElement.lang;
+    if (film.dataset.ad === ad) return;
+    film.dataset.ad = ad; film.width = dar.matches ? 720 : 1280; film.height = dar.matches ? 1280 : 720;
+    film.poster = ad + '.jpg'; film.src = ad + '.mp4';
+}
+filmKur();
+dar.addEventListener('change', filmKur);
+new MutationObserver(filmKur).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 document.querySelectorAll('.bilet').forEach(function (b) {
     b.onclick = function () {
         document.getElementById('bogaz').dataset.d = b.dataset.yil;
