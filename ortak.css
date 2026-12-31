@@ -7,7 +7,7 @@ body { margin: 0; font: 18px/1.6 Georgia, 'Times New Roman', serif; }
 h1, h2, h3 { margin: 0; font-family: 'Jersey 10', Georgia, serif; font-weight: 400; line-height: 1; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 img { display: block; }
-html[lang="tr"] [lang="en"], html[lang="en"] [lang="tr"] { display: none; }
+html[lang="tr"] [lang]:not([lang="tr"]), html[lang="en"] [lang]:not([lang="en"]), html[lang="de"] [lang]:not([lang="de"]), html[lang="es"] [lang]:not([lang="es"]) { display: none; }
 .dil { display: flex; margin: 0; }
 .dil button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; opacity: .75; }
 .dil button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }

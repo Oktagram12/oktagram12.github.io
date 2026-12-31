@@ -1,5 +1,6 @@
 /* Oyunlarım ana sayfası: her oyun kendi dünyasında bir bant */
-.bas { display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(18px, 5vw, 72px); }
+.bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 18px clamp(18px, 5vw, 72px); }
+.bas .dil { margin: 0 -11px; }   /* düğme payı: yazılar kenara hizalı */
 .bas h1 { font-size: clamp(40px, 5vw, 60px); color: #8f2a20; }
 .oyun { position: relative; display: block; height: clamp(440px, 62vh, 620px); overflow: hidden; color: #fbf3d6; text-decoration: none; }
 .oyun:focus-visible { outline-offset: -6px; }
@@ -21,6 +22,7 @@
 .sur::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 20, 25, .88), rgba(23, 20, 25, .5) 45%, transparent 75%); }
 .sur .tanit h2 { max-width: 9em; font: 700 clamp(40px, 5.4vw, 76px)/1 'Cinzel', Georgia, serif; color: #f4d58a; text-shadow: 0 3px 0 #2a120c; }
 .sur .git { background: #d9a441; color: #21160d; }
+@media (max-width: 420px) { .bas h1 { font-size: 34px; } }
 @media (max-width: 760px) {
     .oyun { height: 520px; }
     .kod { height: 600px; }
