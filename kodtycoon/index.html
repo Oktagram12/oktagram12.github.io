@@ -150,6 +150,10 @@
     .card li { padding-left: 16px; position: relative; color: var(--text); }
     .card li::before { content: '›'; position: absolute; left: 0; color: var(--c, var(--cyan)); font-weight: 700; }
 
+    /* Tanıtım videosu */
+    .film { display: block; width: 100%; max-width: 960px; height: auto; margin: 0 auto; border: 2px solid var(--line); background: var(--ink); }
+    @media (max-width: 760px) { .film { width: min(100%, 360px); } }
+
     /* Ekran görüntüleri */
     .shots {
       display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr);
@@ -307,6 +311,7 @@
       </a>
       <nav class="links" aria-label="Menü">
         <a href="#oyun" data-i18n="nav_game">Oyun</a>
+        <a href="#video">Video</a>
         <a href="#gorseller" data-i18n="nav_shots">Görseller</a>
         <a href="#oneri" data-i18n="nav_idea">Öneri</a>
         <a href="#sss" data-i18n="nav_faq">SSS</a>
@@ -388,10 +393,21 @@
       </div>
     </section>
 
-    <section id="gorseller">
+    <section id="video">
       <div class="wrap">
         <div class="sec-head">
           <span class="num">02</span>
+          <h2 data-i18n="h_video">Tanıtım videosu</h2>
+          <p data-i18n="p_video">Yurttan uzaya 47 saniye.</p>
+        </div>
+        <video id="film" class="film" controls playsinline preload="none" width="1280" height="720" aria-label="Tanıtım videosu / Trailer"></video>
+      </div>
+    </section>
+
+    <section id="gorseller">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="num">03</span>
           <h2 data-i18n="h_shots">Ekran görüntüleri</h2>
           <p data-i18n="p_shots">Kaydırarak göz at.</p>
         </div>
@@ -408,7 +424,7 @@
     <section id="oneri">
       <div class="wrap">
         <div class="sec-head">
-          <span class="num">03</span>
+          <span class="num">04</span>
           <h2 data-i18n="h_idea">Öneri kutusu</h2>
           <p data-i18n="p_idea">Oyuna ne eklensin, ne düzelsin? Yaz, doğrudan geliştiriciye ulaşır.</p>
         </div>
@@ -450,7 +466,7 @@
     <section id="sss">
       <div class="wrap">
         <div class="sec-head">
-          <span class="num">04</span>
+          <span class="num">05</span>
           <h2 data-i18n="h_faq">Sık sorulan sorular</h2>
           <p data-i18n="p_faq">Aradığın cevap burada yoksa öneri kutusundan ya da e-postayla sor.</p>
         </div>
@@ -502,7 +518,7 @@
     <section id="destek">
       <div class="wrap">
         <div class="sec-head">
-          <span class="num">05</span>
+          <span class="num">06</span>
           <h2 data-i18n="h_support">Destek</h2>
           <p data-i18n="p_support">Bir sorun mu var ya da önerin mi? Yaz, okuyorum.</p>
         </div>
@@ -556,6 +572,7 @@
         lead: 'Start with a single laptop: hire a team, ship SaaS products, survive Prod crises and take your company public. A software-startup idle tycoon set in living pixel-art offices.',
         soon: 'COMING SOON', see_shots: 'Screenshots ↓',
         chip_offline: 'Plays offline', chip_stages: '10 stages · 26 rooms', chip_lang: 'English / Türkçe',
+        h_video: 'Trailer', p_video: 'From dorm room to orbit in 47 seconds.',
         h_path: 'Dorm to orbit', p_path: 'Every stage brings its own building, day cycle and weather.',
         s1: 'Dorm', s2: 'Home office', s3: 'Garage', s4: 'Incubator', s5: 'Tech park', s6: 'Studio', s7: 'Plaza', s8: 'Tower', s9: 'Valley', s10: 'Space base',
         f1_t: 'Grow your company', f1_p: 'Hire from intern to senior architect, deliver contracts and launch your own SaaS products.',
@@ -615,6 +632,20 @@
       try { start = localStorage.getItem('kt-lang'); } catch (e) {}
       if (!start) start = /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
       if (start === 'en') set('en');
+    })();
+
+    // Tanıtım videosu: ziyaretçinin dilinde; telefonda dikey, geniş ekranda yatay. Oynatmaya basılmadan yalnız kapak resmi iner.
+    (function () {
+      var film = document.getElementById('film'), dar = window.matchMedia('(max-width: 760px)');
+      function kur() {
+        var ad = './video/' + (dar.matches ? 'dikey' : 'yatay') + '-' + window.ktLang();
+        if (film.dataset.ad === ad) return;
+        film.dataset.ad = ad; film.width = dar.matches ? 720 : 1280; film.height = dar.matches ? 1280 : 720;
+        film.poster = ad + '.jpg'; film.src = ad + '.mp4';
+      }
+      kur();
+      dar.addEventListener('change', kur);
+      new MutationObserver(kur).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     })();
 
     /* Öneri formu: FormSubmit AJAX, başarısız olursa normal form gönderimi */
